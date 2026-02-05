@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Inventario con URLs Persistentes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .test-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .improvements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .improvement-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+        }
+        .improvement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .improvement-card h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li:before {
+            content: "✅";
+            font-size: 1rem;
+        }
+        .test-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,123,255,0.4);
+        }
+        .demo-section {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .demo-section h3 {
+            color: #1976d2;
+            margin-bottom: 1rem;
+        }
+        .demo-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border: 2px solid #dee2e6;
+            max-width: 600px;
+            margin: 1rem auto;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .url-input-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .url-input-container input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .preview-btn {
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .preview-btn:hover {
+            background: linear-gradient(135deg, #138496, #117a8b);
+        }
+        .image-preview {
+            width: 200px;
+            height: 150px;
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            margin: 1rem auto;
+            position: relative;
+        }
+        .image-preview.show {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .comparison-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+        }
+        .comparison-card h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .comparison-card.before {
+            border-color: #dc3545;
+        }
+        .comparison-card.after {
+            border-color: #28a745;
+        }
+        .comparison-card.before h4 {
+            color: #dc3545;
+        }
+        .comparison-card.after h4 {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>📦🖼️ Inventario con URLs Persistentes</h1>
+            <p>Sistema mejorado para guardar URLs de imágenes permanentemente</p>
+        </div>
+
+        <div class="improvements-grid">
+            <div class="improvement-card">
+                <h3>🖼️ URLs Persistentes</h3>
+                <ul class="feature-list">
+                    <li>Campo dedicado para URL de imagen</li>
+                    <li>Vista previa en tiempo real</li>
+                    <li>Validación automática de URLs</li>
+                    <li>Guardado permanente en base de datos</li>
+                    <li>Carga automática al editar productos</li>
+                    <li>Prioridad sobre imágenes por defecto</li>
+                    <li>Manejo de errores robusto</li>
+                </ul>
+            </div>
+
+            <div class="improvement-card">
+                <h3>🎨 Interfaz Mejorada</h3>
+                <ul class="feature-list">
+                    <li>Diseño más intuitivo y limpio</li>
+                    <li>Vista previa grande y clara</li>
+                    <li>Botones organizados por prioridad</li>
+                    <li>Feedback visual inmediato</li>
+                    <li>Animaciones suaves</li>
+                    <li>Botón de limpiar imagen</li>
+                    <li>Responsive para móviles</li>
+                </ul>
+            </div>
+
+            <div class="improvement-card">
+                <h3>⚡ Funcionalidad Avanzada</h3>
+                <ul class="feature-list">
+                    <li>Carga inteligente de imágenes</li>
+                    <li>Fallback automático a imágenes reales</li>
+                    <li>Validación de URLs antes de guardar</li>
+                    <li>Notificaciones informativas</li>
+                    <li>Edición sin perder imágenes</li>
+                    <li>Integración completa con backend</li>
+                    <li>Optimización de rendimiento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🧪 Demostración Interactiva</h3>
+            <p>Prueba el nuevo sistema de URLs de imágenes:</p>
+            
+            <div class="demo-form">
+                <div class="form-group">
+                    <label for="demoUrl">URL de Imagen del Producto:</label>
+                    <div class="url-input-container">
+                        <input type="url" id="demoUrl" placeholder="https://ejemplo.com/imagen-producto.jpg">
+                        <button class="preview-btn" onclick="previewDemo()">👁️ Vista Previa</button>
+                    </div>
+                    <small style="color: #6c757d;">Ingresa una URL de imagen para ver la vista previa</small>
+                </div>
+                
+                <div class="image-preview" id="demoPreview">
+                    <div style="text-align: center; color: #6c757d;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📦</div>
+                        <p style="margin: 0; font-size: 0.9rem;">Vista previa aparecerá aquí</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button onclick="clearDemo()" style="padding: 0.5rem 1rem; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer;">🗑️ Limpiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-card before">
+                <h4>❌ Antes (Sistema Anterior)</h4>
+                <ul class="feature-list" style="font-size: 0.9rem;">
+                    <li style="color: #dc3545;">URLs no se guardaban permanentemente</li>
+                    <li style="color: #dc3545;">Se perdían al editar productos</li>
+                    <li style="color: #dc3545;">Interfaz confusa con múltiples opciones</li>
+                    <li style="color: #dc3545;">Sin validación de URLs</li>
+                    <li style="color: #dc3545;">Vista previa limitada</li>
+                </ul>
+            </div>
+            
+            <div class="comparison-card after">
+                <h4>✅ Ahora (Sistema Mejorado)</h4>
+                <ul class="feature-list" style="font-size: 0.9rem;">
+                    <li style="color: #28a745;">URLs guardadas permanentemente en BD</li>
+                    <li style="color: #28a745;">Se mantienen al editar productos</li>
+                    <li style="color: #28a745;">Interfaz clara y organizada</li>
+                    <li style="color: #28a745;">Validación automática de URLs</li>
+                    <li style="color: #28a745;">Vista previa grande y clara</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3>🚀 Probar las Mejoras</h3>
+            <p>Accede al inventario mejorado:</p>
+            <a href="frontend/inventory.html" class="test-link">
+                📦 Abrir Inventario Mejorado
+            </a>
+            <a href="frontend/dashboard.html" class="test-link">
+                📊 Ir al Dashboard
+            </a>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #d4edda, #c3e6cb); padding: 2rem; border-radius: 16px; margin-top: 2rem; text-align: center;">
+            <h3 style="color: #155724; margin-bottom: 1rem;">✅ Mejoras del Inventario Completadas</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; text-align: left; margin-top: 1.5rem;">
+                <div>
+                    <strong>🖼️ URLs Persistentes:</strong><br>
+                    <small>Las URLs se guardan permanentemente en la base de datos</small>
+                </div>
+                <div>
+                    <strong>👁️ Vista Previa:</strong><br>
+                    <small>Vista previa en tiempo real con validación</small>
+                </div>
+                <div>
+                    <strong>🎨 Interfaz Mejorada:</strong><br>
+                    <small>Diseño más limpio e intuitivo</small>
+                </div>
+                <div>
+                    <strong>⚡ Carga Inteligente:</strong><br>
+                    <small>Prioriza URLs personalizadas sobre imágenes por defecto</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewDemo() {
+            const url = document.getElementById('demoUrl').value.trim();
+            const preview = document.getElementById('demoPreview');
+            
+            if (!url) {
+                alert('Por favor ingresa una URL de imagen');
+                return;
+            }
+            
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('Por favor ingresa una URL válida');
+                return;
+            }
+            
+            preview.innerHTML = `
+                <div style="text-align: center; color: #6c757d;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⏳</div>
+                    <p style="margin: 0; font-size: 0.9rem;">Cargando...</p>
+                </div>
+            `;
+            
+            const img = new Image();
+            img.onload = function() {
+                preview.innerHTML = `
+                    <img src="${url}" alt="Vista previa" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px; opacity: 0; transition: opacity 0.5s ease;">
+                `;
+                preview.classList.add('show');
+                
+                setTimeout(() => {
+                    const imgElement = preview.querySelector('img');
+                    if (imgElement) {
+                        imgElement.style.opacity = '1';
+                    }
+                }, 100);
+            };
+            
+            img.onerror = function() {
+                preview.innerHTML = `
+                    <div style="text-align: center; color: #dc3545;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">❌</div>
+                        <p style="margin: 0; font-size: 0.9rem;">Error al cargar imagen</p>
+                    </div>
+                `;
+            };
+            
+            img.src = url;
+        }
+        
+        function clearDemo() {
+            document.getElementById('demoUrl').value = '';
+            const preview = document.getElementById('demoPreview');
+            preview.classList.remove('show');
+            preview.innerHTML = `
+                <div style="text-align: center; color: #6c757d;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📦</div>
+                    <p style="margin: 0; font-size: 0.9rem;">Vista previa aparecerá aquí</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

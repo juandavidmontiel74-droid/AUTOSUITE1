@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Configuración Mejorada</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .comparison-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .section-title h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title.before h2 {
+            color: #dc3545;
+        }
+        
+        .section-title.after h2 {
+            color: #28a745;
+        }
+        
+        .demo-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-card.improved {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
+        }
+        
+        .demo-card.improved::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .demo-card {
+            position: relative;
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .card-header p {
+            color: #6c757d;
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        /* Old Style Demo */
+        .old-theme-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            justify-content: center;
+        }
+        
+        .old-theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.75rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 70px;
+        }
+        
+        .old-theme-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #0056b3;
+        }
+        
+        .old-color-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        
+        .old-color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .old-color-btn.active {
+            border-color: #333;
+            transform: scale(1.15);
+        }
+        
+        /* New Style Demo */
+        .new-theme-selector {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+            justify-content: center;
+        }
+        
+        .new-theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem 2rem;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+            position: relative;
+        }
+        
+        .new-theme-btn.active {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border-color: #0056b3;
+            box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+        }
+        
+        .new-theme-btn.active::after {
+            content: '✓';
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #28a745;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .new-color-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+        }
+        
+        .new-color-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .new-color-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .new-color-btn.active {
+            border-color: #333;
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .new-color-btn.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .improvements-list {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .improvements-list h4 {
+            color: #28a745;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .improvements-list ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        
+        .improvements-list li {
+            color: #155724;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+        
+        .test-actions {
+            text-align: center;
+            margin: 3rem 0;
+            grid-column: 1 / -1;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40,167,69,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="comparison-container">
+        <!-- Antes -->
+        <div class="comparison-section">
+            <div class="section-title before">
+                <h2>❌ Antes - Diseño Básico</h2>
+                <p>Configuración con espaciado deficiente</p>
+            </div>
+            
+            <div class="demo-card">
+                <div class="card-header">
+                    <h3>🌓 Tema del Sistema</h3>
+                    <p>Elige entre modo claro u oscuro</p>
+                </div>
+                
+                <div class="old-theme-selector">
+                    <button class="old-theme-btn active">
+                        <span style="font-size: 1.2rem;">☀️</span>
+                        <span style="font-size: 0.8rem;">Claro</span>
+                    </button>
+                    <button class="old-theme-btn">
+                        <span style="font-size: 1.2rem;">🌙</span>
+                        <span style="font-size: 0.8rem;">Oscuro</span>
+                    </button>
+                    <button class="old-theme-btn">
+                        <span style="font-size: 1.2rem;">🔄</span>
+                        <span style="font-size: 0.8rem;">Auto</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="demo-card">
+                <div class="card-header">
+                    <h3>🎯 Color Principal</h3>
+                    <p>Selecciona el color principal</p>
+                </div>
+                
+                <div class="old-color-selector">
+                    <button class="old-color-btn active" style="background: #007bff;"></button>
+                    <button class="old-color-btn" style="background: #28a745;"></button>
+                    <button class="old-color-btn" style="background: #6f42c1;"></button>
+                    <button class="old-color-btn" style="background: #dc3545;"></button>
+                    <button class="old-color-btn" style="background: #fd7e14;"></button>
+                    <button class="old-color-btn" style="background: #20c997;"></button>
+                </div>
+            </div>
+            
+            <div style="background: #f8d7da; border: 2px solid #dc3545; border-radius: 12px; padding: 1.5rem;">
+                <h4 style="color: #dc3545; margin-top: 0;">❌ Problemas Identificados</h4>
+                <ul style="color: #721c24; margin: 0; padding-left: 1.5rem;">
+                    <li>Espaciado inconsistente</li>
+                    <li>Elementos muy pequeños</li>
+                    <li>Falta de jerarquía visual</li>
+                    <li>Colores poco contrastados</li>
+                    <li>Sin efectos visuales</li>
+                    <li>Diseño poco profesional</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Después -->
+        <div class="comparison-section">
+            <div class="section-title after">
+                <h2>✅ Después - Diseño Mejorado</h2>
+                <p>Configuración con espaciado perfecto</p>
+            </div>
+            
+            <div class="demo-card improved">
+                <div class="card-header">
+                    <h3>🌓 Tema del Sistema</h3>
+                    <p>Elige entre modo claro, oscuro o automático según tu preferencia</p>
+                </div>
+                
+                <div class="new-theme-selector">
+                    <button class="new-theme-btn active">
+                        <span style="font-size: 2rem;">☀️</span>
+                        <span style="font-size: 1rem; font-weight: 600;">Claro</span>
+                    </button>
+                    <button class="new-theme-btn">
+                        <span style="font-size: 2rem;">🌙</span>
+                        <span style="font-size: 1rem; font-weight: 600;">Oscuro</span>
+                    </button>
+                    <button class="new-theme-btn">
+                        <span style="font-size: 2rem;">🔄</span>
+                        <span style="font-size: 1rem; font-weight: 600;">Auto</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="demo-card improved">
+                <div class="card-header">
+                    <h3>🎯 Color Principal</h3>
+                    <p>Selecciona el color principal que se usará en toda la interfaz</p>
+                </div>
+                
+                <div class="new-color-selector">
+                    <button class="new-color-btn active" style="background: #007bff;" title="Azul"></button>
+                    <button class="new-color-btn" style="background: #28a745;" title="Verde"></button>
+                    <button class="new-color-btn" style="background: #6f42c1;" title="Púrpura"></button>
+                    <button class="new-color-btn" style="background: #dc3545;" title="Rojo"></button>
+                    <button class="new-color-btn" style="background: #fd7e14;" title="Naranja"></button>
+                    <button class="new-color-btn" style="background: #20c997;" title="Teal"></button>
+                </div>
+            </div>
+            
+            <div class="improvements-list">
+                <h4>✅ Mejoras Implementadas</h4>
+                <ul>
+                    <li><strong>Espaciado Perfecto:</strong> Márgenes y padding optimizados</li>
+                    <li><strong>Elementos Más Grandes:</strong> Botones y controles más accesibles</li>
+                    <li><strong>Jerarquía Visual:</strong> Títulos y descripciones bien definidos</li>
+                    <li><strong>Alto Contraste:</strong> Colores más vibrantes y legibles</li>
+                    <li><strong>Efectos Visuales:</strong> Gradientes, sombras y animaciones</li>
+                    <li><strong>Diseño Profesional:</strong> Apariencia moderna y pulida</li>
+                    <li><strong>Indicadores Visuales:</strong> Checkmarks y badges de estado</li>
+                    <li><strong>Responsive:</strong> Adaptable a diferentes tamaños</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-actions">
+            <h2>🧪 Prueba las Mejoras</h2>
+            <p>Compara el antes y después abriendo ambas versiones</p>
+            <a href="frontend/settings.html" class="btn btn-success">
+                ✨ Ver Configuración Mejorada
+            </a>
+            <a href="test-settings.html" class="btn btn-primary">
+                📋 Ver Página de Prueba Original
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Agregar interactividad a los demos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Old theme buttons
+            document.querySelectorAll('.old-theme-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.old-theme-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // New theme buttons
+            document.querySelectorAll('.new-theme-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.new-theme-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Old color buttons
+            document.querySelectorAll('.old-color-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.old-color-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // New color buttons
+            document.querySelectorAll('.new-color-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.new-color-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add entrance animations
+            const cards = document.querySelectorAll('.demo-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f8f9fa"/>
+  <rect x="50" y="120" width="300" height="80" rx="10" fill="#007bff"/>
+  <rect x="70" y="140" width="80" height="40" rx="5" fill="#0056b3"/>
+  <rect x="250" y="140" width="80" height="40" rx="5" fill="#0056b3"/>
+  <circle cx="120" cy="220" r="25" fill="#333"/>
+  <circle cx="280" cy="220" r="25" fill="#333"/>
+  <circle cx="120" cy="220" r="15" fill="#666"/>
+  <circle cx="280" cy="220" r="15" fill="#666"/>
+  <text x="200" y="160" text-anchor="middle" fill="white" font-family="Arial" font-size="16" font-weight="bold">VEHÍCULO</text>
+  <text x="200" y="180" text-anchor="middle" fill="white" font-family="Arial" font-size="12">AutoSuite</text>
+</svg>

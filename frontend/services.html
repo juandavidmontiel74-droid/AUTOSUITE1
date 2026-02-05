@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Servicios</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>AutoSuite</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    Órdenes
+                </a>
+                <a href="quotes.html" class="nav-item">
+                    <span class="nav-icon">💰</span>
+                    Cotizaciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    Ventas
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    Inventario
+                </a>
+                <a href="services.html" class="nav-item active">
+                    <span class="nav-icon">🔧</span>
+                    Servicios
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    Clientes
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendario
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    Mensajes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Recordatorios
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar servicios..." id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Services Content -->
+            <div class="services-content">
+                <div class="services-header">
+                    <h1>Servicios</h1>
+                    <div class="services-controls">
+                        <div class="sort-controls">
+                            <button class="sort-btn active">A-Z</button>
+                            <button class="sort-btn">📅</button>
+                            <button class="sort-btn">Categoría</button>
+                            <button class="sort-btn">💰</button>
+                        </div>
+                        <button class="add-service-btn" onclick="openServiceModal()">+</button>
+                    </div>
+                </div>
+
+                <!-- Service Categories -->
+                <div class="service-categories">
+                    <div class="category-card" data-category="all">
+                        <div class="category-icon">🔧</div>
+                        <div class="category-info">
+                            <h3>Todos</h3>
+                            <span id="allCount">0</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Mecánica">
+                        <div class="category-icon">⚙️</div>
+                        <div class="category-info">
+                            <h3>Mecánica</h3>
+                            <span id="mechanicCount">0</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Pintura">
+                        <div class="category-icon">🎨</div>
+                        <div class="category-info">
+                            <h3>Pintura</h3>
+                            <span id="paintCount">0</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Mantenimiento">
+                        <div class="category-icon">🛠️</div>
+                        <div class="category-info">
+                            <h3>Mantenimiento</h3>
+                            <span id="maintenanceCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Services will be loaded by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Servicio</h2>
+                <button class="close-btn" onclick="closeServiceModal()">&times;</button>
+            </div>
+            <form id="serviceForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Nombre del Servicio</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Categoría</label>
+                        <select id="category" name="category" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Mecánica">Mecánica</option>
+                            <option value="Pintura">Pintura</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="basePrice">Precio Base</label>
+                        <input type="number" id="basePrice" name="basePrice" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estimatedHours">Horas Estimadas</label>
+                        <input type="number" id="estimatedHours" name="estimatedHours" min="0.5" step="0.5" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="description">Descripción del Servicio</label>
+                    <textarea id="description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label>Imagen del Servicio</label>
+                    <div class="image-upload-section">
+                        <div class="current-image-preview" id="currentServiceImagePreview">
+                            <div class="no-image-placeholder">
+                                <span>🔧</span>
+                                <p>Sin imagen del servicio</p>
+                            </div>
+                        </div>
+                        <div class="image-url-input">
+                            <label for="serviceImageUrl">URL de Imagen del Servicio (Recomendado)</label>
+                            <div class="url-input-container">
+                                <input type="url" id="serviceImageUrl" name="serviceImageUrl" placeholder="https://ejemplo.com/imagen-servicio.jpg">
+                                <button type="button" class="preview-image-btn" onclick="previewServiceImage()">👁️ Vista Previa</button>
+                            </div>
+                            <small style="color: #6c757d; font-size: 0.8rem;">Agrega una URL de imagen para que se guarde permanentemente</small>
+                        </div>
+                        <div class="image-upload-controls">
+                            <button type="button" class="upload-btn secondary" onclick="openServiceImageUploader()">
+                                📁 Subir Archivo
+                            </button>
+                            <button type="button" class="upload-btn secondary" onclick="openServiceImageGallery()">
+                                🖼️ Galería
+                            </button>
+                            <button type="button" class="clear-image-btn" onclick="clearServiceImage()">
+                                🗑️ Limpiar
+                            </button>
+                        </div>
+                        <input type="file" id="serviceImageFile" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>
+                        <input type="checkbox" id="isActive" name="isActive" checked>
+                        Servicio Activo
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeServiceModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/realImages.js"></script>
+    <script src="js/imageHandler.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/services.js"></script>
+</body>
+</html>

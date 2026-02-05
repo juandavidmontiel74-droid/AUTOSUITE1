@@ -1,0 +1,23 @@
+# Directorio de Imágenes
+
+Este directorio contiene las imágenes utilizadas en el proyecto AutoSuite.
+
+## Imágenes necesarias:
+
+### Landing Page:
+- logo.png - Logo de AutoSuite
+- mechanic-hero.jpg - Imagen principal del mecánico
+- mechanic-work.jpg - Mecánico trabajando
+- car-service.jpg - Servicio de autos
+- oil-service.jpg - Servicio de aceite
+- wheel-service.jpg - Servicio de ruedas
+- overhaul-service.jpg - Reparación general
+- subaru-wrx.jpg - Subaru WRX STI
+- client1.jpg, client2.jpg, client3.jpg - Fotos de clientes
+
+### Dashboard:
+- user-avatar.jpg - Avatar del usuario
+
+## Nota:
+Para el MVP, se utilizan placeholders CSS y emojis para representar las imágenes.
+En producción, estas deberían ser reemplazadas por imágenes reales.

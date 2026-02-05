@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Arreglo de Imágenes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .test-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #007bff;
+        }
+        
+        .vehicle-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicle-image:hover {
+            border-color: #007bff;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+        
+        .vehicle-image img,
+        .vehicle-image .vehicle-img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 12px !important;
+            opacity: 0 !important;
+            transition: opacity 0.3s ease !important;
+            border: none !important;
+        }
+        
+        .vehicle-image img.loaded,
+        .vehicle-image .vehicle-img.loaded {
+            opacity: 1 !important;
+        }
+        
+        .vehicle-image:has(img) {
+            border: 2px solid #28a745;
+            background: none;
+        }
+        
+        .vehicle-image:has(img):hover {
+            border-color: #20c997;
+            transform: scale(1.02);
+        }
+        
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-align: center;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .placeholder-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .placeholder-text {
+            font-size: 0.9rem;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+        
+        .vehicle-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .vehicle-model {
+            font-size: 1rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🔧 Test - Arreglo de Imágenes</h1>
+            <p>Verificación de que las imágenes se muestran correctamente sin código HTML visible</p>
+            <button class="btn btn-primary" onclick="loadTestImages()">Cargar Imágenes de Prueba</button>
+        </div>
+        
+        <div class="test-grid" id="testGrid">
+            <!-- Las tarjetas de prueba se cargarán aquí -->
+        </div>
+    </div>
+    
+    <script src="frontend/js/vehicleImages.js"></script>
+    <script>
+        // Función para manejar errores de imagen
+        function handleImageError(img) {
+            img.parentElement.innerHTML = `
+                <div class="image-placeholder">
+                    <span class="placeholder-icon">🚗</span>
+                    <p class="placeholder-text">Error al cargar imagen</p>
+                </div>
+            `;
+        }
+        
+        // Función para crear tarjeta de prueba
+        function createTestCard(brand, model, imageUrl, hasCustomImage = false) {
+            return `
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        ${imageUrl ? 
+                            `<img src="${imageUrl}" alt="${brand} ${model}" onload="this.style.opacity='1'; this.classList.add('loaded'); updateStatus(this, 'success');" onerror="handleImageError(this); updateStatus(this, 'error');" class="vehicle-img">` :
+                            `<div class="image-placeholder">
+                                <span class="placeholder-icon">🚗</span>
+                                <p class="placeholder-text">Sin imagen</p>
+                            </div>`
+                        }
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-brand">${brand}</div>
+                        <div class="vehicle-model">${model}</div>
+                        <div class="status loading" id="status-${brand}-${model}">Cargando imagen...</div>
+                        ${hasCustomImage ? '<div style="color: #007bff; font-size: 0.8rem; margin-top: 0.5rem;">🎯 Imagen Personalizada</div>' : '<div style="color: #28a745; font-size: 0.8rem; margin-top: 0.5rem;">🔄 Imagen Automática</div>'}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function updateStatus(img, status) {
+            const brand = img.alt.split(' ')[0];
+            const model = img.alt.split(' ')[1];
+            const statusElement = document.getElementById(`status-${brand}-${model}`);
+            
+            if (statusElement) {
+                if (status === 'success') {
+                    statusElement.className = 'status success';
+                    statusElement.textContent = '✅ Imagen cargada correctamente';
+                } else if (status === 'error') {
+                    statusElement.className = 'status error';
+                    statusElement.textContent = '❌ Error al cargar imagen';
+                }
+            }
+        }
+        
+        function loadTestImages() {
+            const testGrid = document.getElementById('testGrid');
+            testGrid.innerHTML = '';
+            
+            // Casos de prueba
+            const testCases = [
+                {
+                    brand: 'Kia',
+                    model: 'K3',
+                    imageUrl: typeof VehicleImagesDB !== 'undefined' ? VehicleImagesDB.getVehicleImage('Kia', 'K3') : 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: false
+                },
+                {
+                    brand: 'Renault',
+                    model: 'Logan',
+                    imageUrl: typeof VehicleImagesDB !== 'undefined' ? VehicleImagesDB.getVehicleImage('Renault', 'Logan') : 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: false
+                },
+                {
+                    brand: 'Toyota',
+                    model: 'Corolla',
+                    imageUrl: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: true
+                },
+                {
+                    brand: 'Chevrolet',
+                    model: 'Tracker',
+                    imageUrl: typeof VehicleImagesDB !== 'undefined' ? VehicleImagesDB.getVehicleImage('Chevrolet', 'Tracker') : 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: false
+                },
+                {
+                    brand: 'Hyundai',
+                    model: 'Kona',
+                    imageUrl: typeof VehicleImagesDB !== 'undefined' ? VehicleImagesDB.getVehicleImage('Hyundai', 'Kona') : 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: false
+                },
+                {
+                    brand: 'Volkswagen',
+                    model: 'Gol',
+                    imageUrl: typeof VehicleImagesDB !== 'undefined' ? VehicleImagesDB.getVehicleImage('Volkswagen', 'Gol') : 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&h=300&fit=crop&crop=center',
+                    hasCustomImage: false
+                }
+            ];
+            
+            testCases.forEach(testCase => {
+                const cardHTML = createTestCard(testCase.brand, testCase.model, testCase.imageUrl, testCase.hasCustomImage);
+                testGrid.innerHTML += cardHTML;
+            });
+            
+            console.log('🧪 Imágenes de prueba cargadas');
+        }
+        
+        // Cargar automáticamente al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTestImages();
+        });
+    </script>
+</body>
+</html>

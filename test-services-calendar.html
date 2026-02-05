@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Services & Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: #f8f9fa;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+        }
+        .test-section h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .test-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        .test-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-link.calendar {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        .test-link.calendar:hover {
+            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+        }
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            display: inline-block;
+        }
+        .status.completed {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🚗 AutoSuite - Test Services & Calendar</h1>
+        <p>Prueba las nuevas secciones implementadas del sistema AutoSuite.</p>
+        
+        <div class="test-section">
+            <h2>🔧 Servicios</h2>
+            <div class="status completed">✅ COMPLETADO</div>
+            <p>Sección de servicios completamente funcional con CRUD operations.</p>
+            
+            <h4>Características implementadas:</h4>
+            <ul class="feature-list">
+                <li>Listado de servicios con categorías (Mecánica, Pintura, Mantenimiento)</li>
+                <li>Crear, editar y eliminar servicios</li>
+                <li>Filtros por categoría y búsqueda</li>
+                <li>Activar/desactivar servicios</li>
+                <li>Ordenamiento por nombre, fecha, categoría y precio</li>
+                <li>Contadores dinámicos por categoría</li>
+                <li>Diseño moderno con animaciones y gradientes</li>
+                <li>Integración completa con backend API</li>
+            </ul>
+            
+            <a href="frontend/services.html" class="test-link">🔧 Abrir Servicios</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>📅 Calendario</h2>
+            <div class="status completed">✅ COMPLETADO</div>
+            <p>Sistema de calendario completo para gestión de eventos y citas.</p>
+            
+            <h4>Características implementadas:</h4>
+            <ul class="feature-list">
+                <li>Vista de calendario mensual interactiva</li>
+                <li>Crear, editar y eliminar eventos</li>
+                <li>Tipos de eventos: Servicios, Citas, Entregas, Reuniones</li>
+                <li>Navegación por meses (anterior/siguiente/hoy)</li>
+                <li>Lista de próximos eventos</li>
+                <li>Búsqueda de eventos</li>
+                <li>Detalles completos de eventos en modal</li>
+                <li>Validaciones de fecha y hora</li>
+                <li>Diseño responsive con leyenda de colores</li>
+            </ul>
+            
+            <a href="frontend/calendar.html" class="test-link calendar">📅 Abrir Calendario</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔗 Enlaces Rápidos</h2>
+            <p>Accede a todas las secciones del sistema:</p>
+            
+            <a href="frontend/index.html" class="test-link">🏠 Landing Page</a>
+            <a href="frontend/dashboard.html" class="test-link">📊 Dashboard</a>
+            <a href="frontend/orders.html" class="test-link">📋 Órdenes</a>
+            <a href="frontend/quotes.html" class="test-link">💰 Cotizaciones</a>
+            <a href="frontend/inventory.html" class="test-link">📦 Inventario</a>
+            <a href="frontend/services.html" class="test-link">🔧 Servicios</a>
+            <a href="frontend/calendar.html" class="test-link calendar">📅 Calendario</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>📋 Estado del Proyecto</h2>
+            <p><strong>Todas las secciones solicitadas han sido completadas exitosamente:</strong></p>
+            
+            <ul class="feature-list">
+                <li>Sistema de Servicios completamente funcional</li>
+                <li>Sistema de Calendario con gestión de eventos</li>
+                <li>Integración completa con backend ASP.NET Core</li>
+                <li>Diseño moderno y responsive</li>
+                <li>Navegación actualizada en sidebar</li>
+                <li>Validaciones y manejo de errores</li>
+                <li>Animaciones y efectos visuales</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

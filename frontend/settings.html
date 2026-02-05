@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - AutoSuite</title>
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon">🚗</div>
+                    <div>
+                        <div class="logo-text">AutoSuite</div>
+                        <div class="logo-subtitle">Sistema de Gestión</div>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="orders.html" class="menu-link">
+                        <span class="menu-icon">📋</span>
+                        <span class="menu-text">Órdenes</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="quotes.html" class="menu-link">
+                        <span class="menu-icon">💰</span>
+                        <span class="menu-text">Cotizaciones</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="inventory.html" class="menu-link">
+                        <span class="menu-icon">📦</span>
+                        <span class="menu-text">Inventario</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="services.html" class="menu-link">
+                        <span class="menu-icon">🔧</span>
+                        <span class="menu-text">Servicios</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="calendar.html" class="menu-link">
+                        <span class="menu-icon">📅</span>
+                        <span class="menu-text">Calendario</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link active">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-text">Configuración</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="#" class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name">Usuario</div>
+                        <div class="user-role">Administrador</div>
+                    </div>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="settings-content">
+                <!-- Header -->
+                <div class="settings-header">
+                    <h1>⚙️ Configuración del Sistema</h1>
+                    <p>Personaliza tu experiencia en AutoSuite</p>
+                </div>
+
+                <!-- Settings Sections -->
+                <div class="settings-container">
+                    
+                    <!-- Apariencia -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>🎨 Apariencia</h2>
+                            <p>Personaliza la apariencia visual del sistema</p>
+                        </div>
+                        
+                        <div class="settings-grid">
+                            <!-- Tema -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>🌓 Tema del Sistema</h3>
+                                    <p>Elige entre modo claro, oscuro o automático según tu preferencia</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="theme-selector">
+                                        <button class="theme-btn active" data-theme="light">
+                                            <span class="theme-icon">☀️</span>
+                                            <span class="theme-name">Claro</span>
+                                        </button>
+                                        <button class="theme-btn" data-theme="dark">
+                                            <span class="theme-icon">🌙</span>
+                                            <span class="theme-name">Oscuro</span>
+                                        </button>
+                                        <button class="theme-btn" data-theme="auto">
+                                            <span class="theme-icon">🔄</span>
+                                            <span class="theme-name">Auto</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Color Principal -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>🎯 Color Principal</h3>
+                                    <p>Selecciona el color principal que se usará en toda la interfaz</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="color-selector">
+                                        <button class="color-btn active" data-color="blue" style="background: #007bff;" title="Azul"></button>
+                                        <button class="color-btn" data-color="green" style="background: #28a745;" title="Verde"></button>
+                                        <button class="color-btn" data-color="purple" style="background: #6f42c1;" title="Púrpura"></button>
+                                        <button class="color-btn" data-color="red" style="background: #dc3545;" title="Rojo"></button>
+                                        <button class="color-btn" data-color="orange" style="background: #fd7e14;" title="Naranja"></button>
+                                        <button class="color-btn" data-color="teal" style="background: #20c997;" title="Teal"></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tamaño de Fuente -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>📝 Tamaño de Fuente</h3>
+                                    <p>Ajusta el tamaño del texto para mejorar la legibilidad</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="font-size-selector">
+                                        <button class="font-btn" data-size="small">Pequeño</button>
+                                        <button class="font-btn active" data-size="medium">Mediano</button>
+                                        <button class="font-btn" data-size="large">Grande</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notificaciones -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>🔔 Notificaciones</h2>
+                            <p>Configura cómo y cuándo recibir notificaciones</p>
+                        </div>
+                        
+                        <div class="settings-grid">
+                            <!-- Notificaciones del Sistema -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>📧 Notificaciones del Sistema</h3>
+                                    <p>Recibe alertas sobre eventos importantes del sistema, actualizaciones y mensajes críticos</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="systemNotifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Recordatorios de Citas -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>⏰ Recordatorios de Citas</h3>
+                                    <p>Alertas automáticas para citas y servicios programados con anticipación configurable</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="appointmentReminders" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Alertas de Cotizaciones -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>💰 Alertas de Cotizaciones</h3>
+                                    <p>Notificaciones sobre cotizaciones por vencer, nuevas solicitudes y cambios de estado</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="quoteAlerts" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos y Privacidad -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>🔒 Datos y Privacidad</h2>
+                            <p>Controla cómo se manejan tus datos</p>
+                        </div>
+                        
+                        <div class="settings-grid">
+                            <!-- Respaldo Automático -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>💾 Respaldo Automático</h3>
+                                    <p>Crear copias de seguridad automáticamente de todos los datos importantes del sistema</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="autoBackup" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Análisis de Uso -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>📊 Análisis de Uso</h3>
+                                    <p>Ayúdanos a mejorar el sistema compartiendo datos anónimos de uso y rendimiento</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="analytics">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Limpiar Datos -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>🗑️ Limpiar Datos</h3>
+                                    <p>Eliminar datos temporales, caché y archivos innecesarios para liberar espacio</p>
+                                </div>
+                                <div class="setting-control">
+                                    <button class="action-btn secondary" onclick="clearCache()">
+                                        🧹 Limpiar Caché
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sistema -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>🖥️ Sistema</h2>
+                            <p>Configuraciones técnicas y de rendimiento</p>
+                        </div>
+                        
+                        <div class="settings-grid">
+                            <!-- Modo de Rendimiento -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>🚀 Modo de Rendimiento</h3>
+                                    <p>Optimizar el sistema para mejor rendimiento, ahorro de energía o balance entre ambos</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="setting-select" id="performanceMode">
+                                        <option value="balanced">⚖️ Balanceado</option>
+                                        <option value="performance">🚀 Alto Rendimiento</option>
+                                        <option value="battery">🔋 Ahorro de Energía</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Sincronización -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>🔄 Sincronización</h3>
+                                    <p>Frecuencia de actualización automática de datos desde el servidor</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="setting-select" id="syncFrequency">
+                                        <option value="realtime">⚡ Tiempo Real</option>
+                                        <option value="5min">🕐 Cada 5 minutos</option>
+                                        <option value="15min">🕒 Cada 15 minutos</option>
+                                        <option value="30min">🕕 Cada 30 minutos</option>
+                                        <option value="manual">✋ Manual</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Versión del Sistema -->
+                            <div class="setting-card">
+                                <div class="setting-info">
+                                    <h3>📱 Versión del Sistema</h3>
+                                    <p>AutoSuite v2.1.0 - Última actualización disponible. Sistema completamente actualizado</p>
+                                </div>
+                                <div class="setting-control">
+                                    <button class="action-btn primary" onclick="checkUpdates()">
+                                        🔍 Buscar Actualizaciones
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="settings-actions">
+                        <button class="action-btn primary" onclick="saveSettings()">
+                            💾 Guardar Configuración
+                        </button>
+                        <button class="action-btn secondary" onclick="resetSettings()">
+                            🔄 Restaurar Valores por Defecto
+                        </button>
+                        <button class="action-btn danger" onclick="exportSettings()">
+                            📤 Exportar Configuración
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Preview Modal -->
+    <div id="themePreviewModal" class="modal" style="display: none;">
+        <div class="modal-content theme-preview-modal">
+            <div class="modal-header">
+                <h3>🎨 Vista Previa del Tema</h3>
+                <button class="close-btn" onclick="closeThemePreview()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="theme-preview" id="themePreview">
+                    <!-- Preview content will be generated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary" onclick="closeThemePreview()">❌ Cancelar</button>
+                <button class="action-btn primary" onclick="applyTheme()">✅ Aplicar Tema</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

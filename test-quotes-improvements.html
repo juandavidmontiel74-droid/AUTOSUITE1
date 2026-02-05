@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Mejoras Cotizaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .test-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .improvements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .improvement-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+        }
+        .improvement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .improvement-card h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li:before {
+            content: "✅";
+            font-size: 1rem;
+        }
+        .test-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        .test-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,123,255,0.4);
+        }
+        .demo-section {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .demo-section h3 {
+            color: #1976d2;
+            margin-bottom: 1rem;
+        }
+        .status-demo {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-badge.pending {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+        .status-badge.approved {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        .status-badge.rejected {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        .sort-demo {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .sort-btn-demo {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .sort-btn-demo:hover,
+        .sort-btn-demo.active {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🚗💰 Mejoras en Cotizaciones</h1>
+            <p>Nuevas funcionalidades implementadas para una mejor gestión de cotizaciones</p>
+        </div>
+
+        <div class="improvements-grid">
+            <div class="improvement-card">
+                <h3>📅 Filtro de Fecha Dinámico</h3>
+                <ul class="feature-list">
+                    <li>Filtros predefinidos (Hoy, Ayer, Esta semana, etc.)</li>
+                    <li>Filtro por fecha específica personalizada</li>
+                    <li>Filtro por cotizaciones por vencer (7 días)</li>
+                    <li>Filtro por cotizaciones vencidas</li>
+                    <li>Filtros por períodos (mes, año)</li>
+                    <li>Combinación con otros filtros</li>
+                    <li>Notificaciones informativas</li>
+                </ul>
+            </div>
+
+            <div class="improvement-card">
+                <h3>🖼️ URLs de Imágenes Persistentes</h3>
+                <ul class="feature-list">
+                    <li>Campo para URL de imagen personalizada</li>
+                    <li>Vista previa en tiempo real</li>
+                    <li>Validación de URLs</li>
+                    <li>Guardado permanente en base de datos</li>
+                    <li>Fallback a imágenes por defecto</li>
+                    <li>Carga optimizada de imágenes</li>
+                    <li>Edición y actualización de URLs</li>
+                </ul>
+            </div>
+
+            <div class="improvement-card">
+                <h3>🔤 Ordenamiento A-Z Mejorado</h3>
+                <ul class="feature-list">
+                    <li>Ordenar por Cliente A-Z</li>
+                    <li>Ordenar por Vehículo A-Z</li>
+                    <li>Ordenar por Fecha (Más reciente/Más antigua)</li>
+                    <li>Ordenar por Valor (Mayor/Menor)</li>
+                    <li>Ordenar por Vencimiento</li>
+                    <li>Indicadores visuales activos</li>
+                    <li>Transiciones suaves</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>📅 Filtros de Fecha Dinámicos</h3>
+            <p>Nuevas opciones de filtrado por fecha:</p>
+            <div class="sort-demo">
+                <div class="sort-btn-demo">Hoy</div>
+                <div class="sort-btn-demo">Ayer</div>
+                <div class="sort-btn-demo">Esta semana</div>
+                <div class="sort-btn-demo">Semana pasada</div>
+                <div class="sort-btn-demo">Este mes</div>
+                <div class="sort-btn-demo">Mes pasado</div>
+                <div class="sort-btn-demo">Este año</div>
+                <div class="sort-btn-demo active">Por vencer (7 días)</div>
+                <div class="sort-btn-demo">Vencidas</div>
+                <div class="sort-btn-demo">Fecha específica</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🖼️ Sistema de Imágenes Personalizado</h3>
+            <p>Agrega URLs de imágenes que se guardan permanentemente:</p>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; border: 2px solid #dee2e6;">
+                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem;">
+                    <input type="url" placeholder="https://ejemplo.com/imagen-vehiculo.jpg" style="flex: 1; padding: 0.5rem; border: 2px solid #dee2e6; border-radius: 6px;">
+                    <button style="padding: 0.5rem 1rem; background: #17a2b8; color: white; border: none; border-radius: 6px; cursor: pointer;">👁️ Vista Previa</button>
+                </div>
+                <div style="text-align: center; color: #6c757d; font-size: 0.9rem;">
+                    <div style="width: 150px; height: 100px; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                        🚗 Vista Previa
+                    </div>
+                    <br>
+                    <small>Las URLs se guardan permanentemente con cada cotización</small>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3>🚀 Probar las Mejoras</h3>
+            <p>Accede a la sección de cotizaciones mejorada:</p>
+            <a href="frontend/quotes.html" class="test-link">
+                💰 Abrir Cotizaciones Mejoradas
+            </a>
+            <a href="frontend/dashboard.html" class="test-link">
+                📊 Ir al Dashboard
+            </a>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #d4edda, #c3e6cb); padding: 2rem; border-radius: 16px; margin-top: 2rem; text-align: center;">
+            <h3 style="color: #155724; margin-bottom: 1rem;">✅ Nuevas Mejoras Completadas</h3>
+            <ul class="feature-list" style="max-width: 700px; margin: 0 auto;">
+                <li>Filtro de fecha dinámico con opciones predefinidas</li>
+                <li>URLs de imágenes personalizadas que se guardan permanentemente</li>
+                <li>Vista previa de imágenes en tiempo real</li>
+                <li>Filtros inteligentes (por vencer, vencidas, períodos)</li>
+                <li>Sistema de ordenamiento A-Z completamente renovado</li>
+                <li>Contador inteligente de días hasta vencimiento</li>
+                <li>Validación de URLs y manejo de errores</li>
+                <li>Diseño responsive optimizado para móviles</li>
+                <li>Integración completa con backend para persistencia</li>
+                <li>Animaciones y transiciones mejoradas</li>
+            </ul>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.8); border-radius: 12px;">
+                <h4 style="color: #155724; margin-bottom: 1rem;">🎯 Características Destacadas:</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left;">
+                    <div>
+                        <strong>📅 Filtros Dinámicos:</strong><br>
+                        <small>10 opciones predefinidas + fecha personalizada</small>
+                    </div>
+                    <div>
+                        <strong>🖼️ Imágenes Persistentes:</strong><br>
+                        <small>URLs guardadas permanentemente en BD</small>
+                    </div>
+                    <div>
+                        <strong>🔄 Ordenamiento Avanzado:</strong><br>
+                        <small>7 criterios diferentes de ordenamiento</small>
+                    </div>
+                    <div>
+                        <strong>📱 Responsive:</strong><br>
+                        <small>Optimizado para todos los dispositivos</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo interactivo de ordenamiento
+        document.querySelectorAll('.sort-btn-demo').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.sort-btn-demo').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

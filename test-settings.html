@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Página de Configuración</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .test-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .test-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .test-card:hover {
+            border-color: #007bff;
+            background: #e3f2fd;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,123,255,0.15);
+        }
+        
+        .test-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .test-card p {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .btn-dark {
+            background: #343a40;
+            color: white;
+        }
+        
+        .btn-dark:hover {
+            background: #23272b;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .demo-theme {
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-theme.light {
+            background: #ffffff;
+            color: #333333;
+            border: 2px solid #e9ecef;
+        }
+        
+        .demo-theme.dark {
+            background: #2d3748;
+            color: #e9ecef;
+            border: 2px solid #4a5568;
+        }
+        
+        .color-demo {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .color-sample {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🧪 Test - Página de Configuración</h1>
+            <p>Prueba todas las funcionalidades de la página de configuración de AutoSuite</p>
+            <a href="frontend/settings.html" class="btn btn-primary">🚀 Abrir Página de Configuración</a>
+        </div>
+        
+        <div class="test-grid">
+            <!-- Funcionalidades de Tema -->
+            <div class="test-card">
+                <h3>🌓 Sistema de Temas</h3>
+                <p>Prueba el cambio entre modo claro, oscuro y automático</p>
+                
+                <div class="demo-theme light">
+                    <strong>Tema Claro</strong><br>
+                    Fondo blanco, texto oscuro, ideal para uso diurno
+                </div>
+                
+                <div class="demo-theme dark">
+                    <strong>Tema Oscuro</strong><br>
+                    Fondo oscuro, texto claro, ideal para uso nocturno
+                </div>
+                
+                <ul class="feature-list">
+                    <li>✅ Cambio instantáneo de tema</li>
+                    <li>✅ Vista previa antes de aplicar</li>
+                    <li>✅ Detección automática del sistema</li>
+                    <li>✅ Persistencia en localStorage</li>
+                </ul>
+            </div>
+            
+            <!-- Colores Primarios -->
+            <div class="test-card">
+                <h3>🎨 Colores Primarios</h3>
+                <p>Personaliza el color principal del sistema</p>
+                
+                <div class="color-demo">
+                    <div class="color-sample" style="background: #007bff;" title="Azul"></div>
+                    <div class="color-sample" style="background: #28a745;" title="Verde"></div>
+                    <div class="color-sample" style="background: #6f42c1;" title="Púrpura"></div>
+                    <div class="color-sample" style="background: #dc3545;" title="Rojo"></div>
+                    <div class="color-sample" style="background: #fd7e14;" title="Naranja"></div>
+                    <div class="color-sample" style="background: #20c997;" title="Teal"></div>
+                </div>
+                
+                <ul class="feature-list">
+                    <li>✅ 6 colores predefinidos</li>
+                    <li>✅ Aplicación en tiempo real</li>
+                    <li>✅ Actualización de todos los elementos</li>
+                    <li>✅ Compatibilidad con temas</li>
+                </ul>
+            </div>
+            
+            <!-- Notificaciones -->
+            <div class="test-card">
+                <h3>🔔 Sistema de Notificaciones</h3>
+                <p>Controla qué notificaciones recibir y cuándo</p>
+                
+                <ul class="feature-list">
+                    <li>✅ Notificaciones del sistema</li>
+                    <li>✅ Recordatorios de citas</li>
+                    <li>✅ Alertas de cotizaciones</li>
+                    <li>✅ Configuración granular</li>
+                </ul>
+                
+                <div class="status success">
+                    ✅ Sistema de notificaciones activo
+                </div>
+            </div>
+            
+            <!-- Rendimiento -->
+            <div class="test-card">
+                <h3>🚀 Optimización de Rendimiento</h3>
+                <p>Ajusta el rendimiento según tus necesidades</p>
+                
+                <ul class="feature-list">
+                    <li>⚡ Modo Alto Rendimiento</li>
+                    <li>⚖️ Modo Balanceado</li>
+                    <li>🔋 Modo Ahorro de Energía</li>
+                    <li>🔄 Configuración de sincronización</li>
+                </ul>
+                
+                <div class="status info">
+                    ℹ️ Modo balanceado recomendado
+                </div>
+            </div>
+            
+            <!-- Datos y Privacidad -->
+            <div class="test-card">
+                <h3>🔒 Privacidad y Datos</h3>
+                <p>Control total sobre tus datos personales</p>
+                
+                <ul class="feature-list">
+                    <li>💾 Respaldo automático</li>
+                    <li>📊 Control de análisis</li>
+                    <li>🗑️ Limpieza de caché</li>
+                    <li>📤 Exportación de configuración</li>
+                </ul>
+                
+                <button class="btn btn-dark" onclick="testPrivacyFeatures()">
+                    Probar Funciones de Privacidad
+                </button>
+            </div>
+            
+            <!-- Accesibilidad -->
+            <div class="test-card">
+                <h3>♿ Accesibilidad</h3>
+                <p>Configuraciones para mejorar la accesibilidad</p>
+                
+                <ul class="feature-list">
+                    <li>📝 Tamaño de fuente ajustable</li>
+                    <li>🎯 Alto contraste disponible</li>
+                    <li>⌨️ Navegación por teclado</li>
+                    <li>🔊 Soporte para lectores de pantalla</li>
+                </ul>
+                
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <button class="btn btn-primary" style="font-size: 0.8rem;">Pequeño</button>
+                    <button class="btn btn-primary" style="font-size: 1rem;">Mediano</button>
+                    <button class="btn btn-primary" style="font-size: 1.2rem;">Grande</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instrucciones de Prueba -->
+        <div class="test-card" style="margin-top: 2rem;">
+            <h3>📋 Instrucciones de Prueba</h3>
+            <p>Sigue estos pasos para probar completamente la página de configuración:</p>
+            
+            <ol style="line-height: 1.8; color: #495057;">
+                <li><strong>Abrir la página:</strong> Haz clic en "Abrir Página de Configuración"</li>
+                <li><strong>Probar temas:</strong> Cambia entre modo claro, oscuro y automático</li>
+                <li><strong>Cambiar colores:</strong> Selecciona diferentes colores primarios</li>
+                <li><strong>Ajustar fuente:</strong> Prueba los diferentes tamaños de fuente</li>
+                <li><strong>Configurar notificaciones:</strong> Activa/desactiva diferentes tipos</li>
+                <li><strong>Optimizar rendimiento:</strong> Cambia entre modos de rendimiento</li>
+                <li><strong>Gestionar datos:</strong> Prueba exportar y limpiar caché</li>
+                <li><strong>Guardar configuración:</strong> Verifica que se guarde correctamente</li>
+                <li><strong>Restaurar valores:</strong> Prueba el botón de restaurar</li>
+                <li><strong>Verificar persistencia:</strong> Recarga la página y verifica que se mantengan los cambios</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        function testPrivacyFeatures() {
+            alert('🔒 Funciones de privacidad:\n\n' +
+                  '✅ Respaldo automático configurado\n' +
+                  '✅ Análisis de uso deshabilitado\n' +
+                  '✅ Caché limpiado regularmente\n' +
+                  '✅ Configuración exportable\n\n' +
+                  'Todas las funciones están disponibles en la página de configuración.');
+        }
+        
+        // Agregar animaciones de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.test-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

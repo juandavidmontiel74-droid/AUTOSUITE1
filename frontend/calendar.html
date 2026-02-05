@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Calendario</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>AutoSuite</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    Órdenes
+                </a>
+                <a href="quotes.html" class="nav-item">
+                    <span class="nav-icon">💰</span>
+                    Cotizaciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    Ventas
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    Inventario
+                </a>
+                <a href="services.html" class="nav-item">
+                    <span class="nav-icon">🔧</span>
+                    Servicios
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    Clientes
+                </a>
+                <a href="calendar.html" class="nav-item active">
+                    <span class="nav-icon">📅</span>
+                    Calendario
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    Mensajes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Recordatorios
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar eventos..." id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Calendar Content -->
+            <div class="calendar-content">
+                <div class="calendar-header">
+                    <h1>Calendario</h1>
+                    <div class="calendar-controls">
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="year">Año</button>
+                            <button class="view-btn" data-view="month">Mes</button>
+                            <button class="view-btn" data-view="week">Semana</button>
+                            <button class="view-btn" data-view="day">Día</button>
+                        </div>
+                        <div class="nav-controls">
+                            <button class="nav-btn" id="prevBtn">‹</button>
+                            <button class="nav-btn today-btn" id="todayBtn">Hoy</button>
+                            <button class="nav-btn" id="nextBtn">›</button>
+                        </div>
+                        <button class="add-event-btn" onclick="openEventModal()">+ Evento</button>
+                    </div>
+                </div>
+
+                <!-- Calendar Navigation -->
+                <div class="calendar-nav">
+                    <h2 id="currentPeriod">2026</h2>
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <div class="legend-color service"></div>
+                            <span>Servicios</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color appointment"></div>
+                            <span>Citas</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color delivery"></div>
+                            <span>Entregas</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color meeting"></div>
+                            <span>Reuniones</span>
+                        </div>
+                        <div class="legend-item order">
+                            <div class="legend-color"></div>
+                            <span>Órdenes</span>
+                        </div>
+                        <div class="legend-item quote">
+                            <div class="legend-color"></div>
+                            <span>Cotizaciones</span>
+                        </div>
+                        <div class="legend-item expiring">
+                            <div class="legend-color"></div>
+                            <span>Por Vencer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Year View - All 12 Months -->
+                <div class="year-view" id="yearView">
+                    <div class="months-grid" id="monthsGrid">
+                        <!-- 12 months will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Month View - Single Month -->
+                <div class="month-view" id="monthView" style="display: none;">
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week View -->
+                <div class="week-view" id="weekView" style="display: none;">
+                    <div class="week-container">
+                        <div class="week-header">
+                            <div class="time-column"></div>
+                            <div class="day-header">Lun</div>
+                            <div class="day-header">Mar</div>
+                            <div class="day-header">Mié</div>
+                            <div class="day-header">Jue</div>
+                            <div class="day-header">Vie</div>
+                            <div class="day-header">Sáb</div>
+                            <div class="day-header">Dom</div>
+                        </div>
+                        <div class="week-grid" id="weekGrid">
+                            <!-- Week view will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day View -->
+                <div class="day-view" id="dayView" style="display: none;">
+                    <div class="day-container">
+                        <div class="day-schedule" id="daySchedule">
+                            <!-- Day schedule will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="upcoming-events">
+                    <h3>Próximos Eventos</h3>
+                    <div class="events-list" id="upcomingEventsList">
+                        <!-- Events will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Evento</h2>
+                <button class="close-btn" onclick="closeEventModal()">&times;</button>
+            </div>
+            <form id="eventForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group" data-field="title">
+                        <label for="eventTitle">Título del Evento</label>
+                        <input type="text" id="eventTitle" name="title" required placeholder="Ej: Cambio de aceite - Toyota Corolla">
+                    </div>
+                    <div class="form-group" data-field="type">
+                        <label for="eventType">Tipo de Evento</label>
+                        <select id="eventType" name="type" required>
+                            <option value="">Seleccionar tipo...</option>
+                            <option value="service">🔧 Servicio</option>
+                            <option value="appointment">📋 Cita</option>
+                            <option value="delivery">🚚 Entrega</option>
+                            <option value="meeting">👥 Reunión</option>
+                        </select>
+                    </div>
+                    <div class="form-group" data-field="date">
+                        <label for="eventDate">Fecha</label>
+                        <input type="date" id="eventDate" name="date" required>
+                    </div>
+                    <div class="form-group" data-field="time">
+                        <label for="eventTime">Hora</label>
+                        <input type="time" id="eventTime" name="time" required>
+                    </div>
+                    <div class="form-group" data-field="duration">
+                        <label for="eventDuration">Duración (horas)</label>
+                        <input type="number" id="eventDuration" name="duration" min="0.5" step="0.5" value="1" required placeholder="1.5">
+                    </div>
+                    <div class="form-group" data-field="client">
+                        <label for="eventClient">Cliente</label>
+                        <input type="text" id="eventClient" name="client" placeholder="Nombre del cliente">
+                    </div>
+                </div>
+                <div class="form-group full-width" data-field="description">
+                    <label for="eventDescription">Descripción</label>
+                    <textarea id="eventDescription" name="description" rows="3" placeholder="Detalles del evento, notas especiales..."></textarea>
+                </div>
+                <div class="form-group full-width" data-field="location">
+                    <label for="eventLocation">Ubicación</label>
+                    <input type="text" id="eventLocation" name="location" placeholder="Taller principal, oficina, domicilio...">
+                </div>
+                <div class="form-group full-width">
+                    <label>Imagen del Evento</label>
+                    <div class="image-upload-section">
+                        <div class="current-image-preview" id="currentEventImagePreview">
+                            <div class="no-image-placeholder">
+                                <span>📅</span>
+                                <p>Sin imagen del evento</p>
+                            </div>
+                        </div>
+                        <div class="image-url-input">
+                            <label for="eventImageUrl">URL de Imagen del Evento (Opcional)</label>
+                            <div class="url-input-container">
+                                <input type="url" id="eventImageUrl" name="eventImageUrl" placeholder="https://ejemplo.com/imagen-evento.jpg">
+                                <button type="button" class="preview-image-btn" onclick="previewEventImage()">👁️ Vista Previa</button>
+                            </div>
+                            <small style="color: #6c757d; font-size: 0.8rem;">Agrega una URL de imagen para personalizar el evento</small>
+                        </div>
+                        <div class="image-upload-controls">
+                            <button type="button" class="upload-btn secondary" onclick="openEventImageUploader()">
+                                📁 Subir Archivo
+                            </button>
+                            <button type="button" class="upload-btn secondary" onclick="openEventImageGallery()">
+                                🖼️ Galería
+                            </button>
+                            <button type="button" class="clear-image-btn" onclick="clearEventImage()">
+                                🗑️ Limpiar
+                            </button>
+                        </div>
+                        <input type="file" id="eventImageFile" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>
+                        <input type="checkbox" id="eventReminder" name="reminder" checked>
+                        🔔 Recordatorio 1 hora antes
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEventModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">💾 Guardar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="eventDetailsTitle">Detalles del Evento</h2>
+                <button class="close-btn" onclick="closeEventDetailsModal()">&times;</button>
+            </div>
+            <div class="event-details-content" id="eventDetailsContent">
+                <!-- Event details will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeEventDetailsModal()">✖️ Cerrar</button>
+                <button type="button" class="btn-primary" onclick="editEventFromDetails()">✏️ Editar</button>
+                <button type="button" class="btn-danger" onclick="deleteEventFromDetails()">🗑️ Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html>

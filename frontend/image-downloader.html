@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Descargador de Imágenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,123,255,0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+        }
+        
+        .progress {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .progress.show {
+            display: block;
+        }
+        
+        .log {
+            background: #333;
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            margin-left: 1rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .image-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .image-item span {
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ AutoSuite - Descargador de Imágenes</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones de Uso</h3>
+            <ol>
+                <li><strong>Descargar Imágenes:</strong> Usa los botones para descargar todas las imágenes automáticamente</li>
+                <li><strong>Organizar Archivos:</strong> Mueve las imágenes descargadas a las carpetas correctas:
+                    <ul>
+                        <li>Vehículos → <code>frontend/images/vehicles/</code></li>
+                        <li>Productos → <code>frontend/images/products/</code></li>
+                    </ul>
+                </li>
+                <li><strong>Verificar:</strong> Usa el botón "Probar Imágenes" para verificar que todo funciona</li>
+                <li><strong>Opcional:</strong> Puedes reemplazar las URLs con imágenes locales editando <code>realImages.js</code></li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>🚗 Imágenes de Vehículos</h2>
+            <p>Descarga todas las imágenes de vehículos (Toyota, Honda, Ford, Chevrolet, etc.)</p>
+            <button class="btn" onclick="downloadVehicleImages()">Descargar Imágenes de Vehículos</button>
+            <button class="btn btn-success" onclick="previewVehicleImages()">Vista Previa</button>
+            <div id="vehicleProgress" class="progress">
+                <div>Descargando imágenes de vehículos...</div>
+                <div id="vehicleLog" class="log"></div>
+            </div>
+            <div id="vehiclePreview" class="image-preview"></div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Imágenes de Productos</h2>
+            <p>Descarga todas las imágenes de productos (aceites, frenos, filtros, etc.)</p>
+            <button class="btn" onclick="downloadProductImages()">Descargar Imágenes de Productos</button>
+            <button class="btn btn-success" onclick="previewProductImages()">Vista Previa</button>
+            <div id="productProgress" class="progress">
+                <div>Descargando imágenes de productos...</div>
+                <div id="productLog" class="log"></div>
+            </div>
+            <div id="productPreview" class="image-preview"></div>
+        </div>
+
+        <div class="section">
+            <h2>🎨 Generar Imágenes Locales</h2>
+            <p>Genera imágenes personalizadas usando Canvas (no requiere internet)</p>
+            <button class="btn btn-warning" onclick="generateVehicleImages()">Generar Vehículos</button>
+            <button class="btn btn-warning" onclick="generateProductImages()">Generar Productos</button>
+            <div id="generateProgress" class="progress">
+                <div>Generando imágenes...</div>
+                <div id="generateLog" class="log"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Pruebas</h2>
+            <p>Verifica que las imágenes se cargan correctamente en el sistema</p>
+            <button class="btn btn-warning" onclick="testImages()">Probar Imágenes</button>
+            <button class="btn btn-warning" onclick="generateImageList()">Generar Lista de Imágenes</button>
+            <div id="testResults" class="log" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Estadísticas</h2>
+            <div id="stats">
+                <p><strong>Vehículos:</strong> <span id="vehicleCount">0</span> imágenes</p>
+                <p><strong>Productos:</strong> <span id="productCount">0</span> imágenes</p>
+                <p><strong>Total:</strong> <span id="totalCount">0</span> imágenes</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/realImages.js"></script>
+    <script src="js/imageGenerator.js"></script>
+    <script>
+        // Update stats on load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+        });
+
+        function updateStats() {
+            const vehicleCount = Object.keys(RealImagesDB.vehicleImages).length;
+            const productCount = Object.keys(RealImagesDB.productImages).length;
+            const totalCount = vehicleCount + productCount;
+
+            document.getElementById('vehicleCount').textContent = vehicleCount;
+            document.getElementById('productCount').textContent = productCount;
+            document.getElementById('totalCount').textContent = totalCount;
+        }
+
+        async function downloadVehicleImages() {
+            const progress = document.getElementById('vehicleProgress');
+            const log = document.getElementById('vehicleLog');
+            
+            progress.classList.add('show');
+            log.innerHTML = 'Iniciando descarga de imágenes de vehículos...<br>';
+            
+            try {
+                await RealImagesDB.downloadAllVehicleImages();
+                log.innerHTML += 'Descarga completada exitosamente!<br>';
+            } catch (error) {
+                log.innerHTML += `Error: ${error.message}<br>`;
+            }
+        }
+
+        async function downloadProductImages() {
+            const progress = document.getElementById('productProgress');
+            const log = document.getElementById('productLog');
+            
+            progress.classList.add('show');
+            log.innerHTML = 'Iniciando descarga de imágenes de productos...<br>';
+            
+            try {
+                await RealImagesDB.downloadAllProductImages();
+                log.innerHTML += 'Descarga completada exitosamente!<br>';
+            } catch (error) {
+                log.innerHTML += `Error: ${error.message}<br>`;
+            }
+        }
+
+        function previewVehicleImages() {
+            const preview = document.getElementById('vehiclePreview');
+            preview.innerHTML = '';
+            
+            Object.entries(RealImagesDB.vehicleImages).slice(0, 12).forEach(([key, url]) => {
+                const item = document.createElement('div');
+                item.className = 'image-item';
+                item.innerHTML = `
+                    <img src="${url}" alt="${key}" loading="lazy">
+                    <span>${key}</span>
+                `;
+                preview.appendChild(item);
+            });
+        }
+
+        function previewProductImages() {
+            const preview = document.getElementById('productPreview');
+            preview.innerHTML = '';
+            
+            Object.entries(RealImagesDB.productImages).slice(0, 12).forEach(([key, url]) => {
+                const item = document.createElement('div');
+                item.className = 'image-item';
+                item.innerHTML = `
+                    <img src="${url}" alt="${key}" loading="lazy">
+                    <span>${key}</span>
+                `;
+                preview.appendChild(item);
+            });
+        }
+
+        function testImages() {
+            const results = document.getElementById('testResults');
+            results.style.display = 'block';
+            results.innerHTML = 'Probando imágenes...<br><br>';
+            
+            // Test some vehicle images
+            const testVehicles = [
+                ['Toyota', 'Corolla'],
+                ['Honda', 'Civic'],
+                ['Ford', 'Focus'],
+                ['Chevrolet', 'Cruze']
+            ];
+            
+            testVehicles.forEach(([brand, model]) => {
+                const imageUrl = RealImagesDB.getRealVehicleImage(brand, model);
+                results.innerHTML += `${brand} ${model}: ${imageUrl}<br>`;
+            });
+            
+            results.innerHTML += '<br>Productos:<br>';
+            
+            // Test some product images
+            const testProducts = [
+                ['Lubricantes', 'Aceite ELF 20w50'],
+                ['Frenos', 'Pastillas Brake pak'],
+                ['Filtros', 'Filtro de aceite ACDelco']
+            ];
+            
+            testProducts.forEach(([category, name]) => {
+                const imageUrl = RealImagesDB.getRealProductImage(category, name);
+                results.innerHTML += `${category} - ${name}: ${imageUrl}<br>`;
+            });
+        }
+
+        function generateImageList() {
+            const results = document.getElementById('testResults');
+            results.style.display = 'block';
+            results.innerHTML = 'Lista de todas las imágenes:<br><br>';
+            
+            results.innerHTML += '<strong>VEHÍCULOS:</strong><br>';
+            Object.entries(RealImagesDB.vehicleImages).forEach(([key, url]) => {
+                results.innerHTML += `${key}: ${url}<br>`;
+            });
+            
+            results.innerHTML += '<br><strong>PRODUCTOS:</strong><br>';
+            Object.entries(RealImagesDB.productImages).forEach(([key, url]) => {
+                results.innerHTML += `${key}: ${url}<br>`;
+            });
+        }
+
+        async function generateVehicleImages() {
+            const progress = document.getElementById('generateProgress');
+            const log = document.getElementById('generateLog');
+            
+            progress.classList.add('show');
+            log.innerHTML = 'Generando imágenes de vehículos...<br>';
+            
+            try {
+                await ImageGenerator.generateAllVehicleImages();
+                log.innerHTML += 'Generación completada exitosamente!<br>';
+            } catch (error) {
+                log.innerHTML += `Error: ${error.message}<br>`;
+            }
+        }
+
+        async function generateProductImages() {
+            const progress = document.getElementById('generateProgress');
+            const log = document.getElementById('generateLog');
+            
+            progress.classList.add('show');
+            log.innerHTML = 'Generando imágenes de productos...<br>';
+            
+            try {
+                await ImageGenerator.generateAllProductImages();
+                log.innerHTML += 'Generación completada exitosamente!<br>';
+            } catch (error) {
+                log.innerHTML += `Error: ${error.message}<br>`;
+            }
+        }
+
+        // Override console.log to show in our log
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            
+            // Show in vehicle log if it's downloading vehicles
+            const vehicleLog = document.getElementById('vehicleLog');
+            if (vehicleLog && vehicleLog.parentElement.classList.contains('show')) {
+                vehicleLog.innerHTML += args.join(' ') + '<br>';
+                vehicleLog.scrollTop = vehicleLog.scrollHeight;
+            }
+            
+            // Show in product log if it's downloading products
+            const productLog = document.getElementById('productLog');
+            if (productLog && productLog.parentElement.classList.contains('show')) {
+                productLog.innerHTML += args.join(' ') + '<br>';
+                productLog.scrollTop = productLog.scrollHeight;
+            }
+        };
+    </script>
+</body>
+</html>

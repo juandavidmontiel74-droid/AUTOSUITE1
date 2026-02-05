@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Imágenes de Vehículos AutoSuite</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .test-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-section {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #007bff;
+        }
+        
+        .vehicle-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicle-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+        
+        .vehicle-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .vehicle-model {
+            font-size: 1rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        
+        .vehicle-key {
+            font-size: 0.8rem;
+            color: #6c757d;
+            background: #f8f9fa;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+        
+        .loading-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6c757d;
+            font-size: 3rem;
+        }
+        
+        .error-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #dc3545;
+            text-align: center;
+        }
+        
+        .error-placeholder .icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .error-placeholder .text {
+            font-size: 0.9rem;
+        }
+        
+        .test-controls {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-success {
+            background: #28a745;
+        }
+        
+        .status-error {
+            background: #dc3545;
+        }
+        
+        .status-loading {
+            background: #ffc107;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🚗 Test de Imágenes de Vehículos</h1>
+            <p>Verificación de la base de datos de imágenes de vehículos AutoSuite</p>
+        </div>
+        
+        <div class="stats-section">
+            <h3>📊 Estadísticas de la Base de Datos</h3>
+            <div class="stats-grid" id="statsGrid">
+                <!-- Las estadísticas se cargarán aquí -->
+            </div>
+        </div>
+        
+        <div class="test-controls">
+            <h3>🔧 Controles de Prueba</h3>
+            <button class="btn btn-primary" onclick="loadAllImages()">Cargar Todas las Imágenes</button>
+            <button class="btn btn-success" onclick="testSpecificVehicles()">Probar Vehículos del Sistema</button>
+            <button class="btn btn-primary" onclick="showImageUrls()">Mostrar URLs</button>
+        </div>
+        
+        <div class="section-title">🚙 Vehículos Específicos del Sistema</div>
+        <div class="vehicles-grid" id="systemVehiclesGrid">
+            <!-- Los vehículos del sistema se cargarán aquí -->
+        </div>
+        
+        <div class="section-title">🗂️ Todas las Imágenes Disponibles</div>
+        <div class="vehicles-grid" id="allVehiclesGrid">
+            <!-- Todas las imágenes se cargarán aquí -->
+        </div>
+    </div>
+    
+    <script src="frontend/js/vehicleImages.js"></script>
+    <script>
+        // Vehículos específicos que están en el sistema AutoSuite
+        const systemVehicles = [
+            { brand: 'Kia', model: 'K3' },
+            { brand: 'Renault', model: '9' },
+            { brand: 'Renault', model: 'Logan' },
+            { brand: 'Volkswagen', model: 'Gol' },
+            { brand: 'Toyota', model: 'T-Cross' },
+            { brand: 'Chevrolet', model: 'Tracker' },
+            { brand: 'Hyundai', model: 'Kona' },
+            { brand: 'Renault', model: 'Captur' },
+            { brand: 'Renault', model: 'Twingo' },
+            { brand: 'Renault', model: 'Kwid' },
+            { brand: 'Chevrolet', model: 'Spark' },
+            { brand: 'Toyota', model: 'Yaris' },
+            { brand: 'Hyundai', model: 'I10' },
+            { brand: 'Volkswagen', model: 'Polo' },
+            { brand: 'Renault', model: 'Sandero' },
+            { brand: 'Chevrolet', model: 'Onix' },
+            { brand: 'Toyota', model: 'Corolla' },
+            { brand: 'Hyundai', model: 'Accent' },
+            { brand: 'Volkswagen', model: 'Jetta' },
+            { brand: 'Renault', model: 'Duster' }
+        ];
+        
+        function loadStats() {
+            const stats = VehicleImagesDB.getStats();
+            const statsGrid = document.getElementById('statsGrid');
+            
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${stats.totalImages}</div>
+                    <div class="stat-label">Imágenes Totales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.totalBrands}</div>
+                    <div class="stat-label">Marcas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${systemVehicles.length}</div>
+                    <div class="stat-label">Vehículos del Sistema</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.brands.join(', ')}</div>
+                    <div class="stat-label">Marcas Disponibles</div>
+                </div>
+            `;
+        }
+        
+        function createVehicleCard(brand, model, imageUrl, isSystemVehicle = false) {
+            const key = `${brand}_${model}`.toLowerCase().replace(/\s+/g, '_');
+            const hasSpecificImage = VehicleImagesDB.hasImage(brand, model);
+            
+            return `
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="${imageUrl}" 
+                             alt="${brand} ${model}"
+                             onload="this.parentElement.parentElement.querySelector('.status-indicator').className = 'status-indicator status-success'"
+                             onerror="handleImageError(this, '${brand}', '${model}')"
+                             style="opacity: 0; transition: opacity 0.3s ease;"
+                             onload="this.style.opacity='1'; this.parentElement.parentElement.querySelector('.status-indicator').className = 'status-indicator status-success'">
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-brand">
+                            <span class="status-indicator status-loading"></span>
+                            ${brand}
+                        </div>
+                        <div class="vehicle-model">${model}</div>
+                        <div class="vehicle-key">${key}</div>
+                        ${isSystemVehicle ? '<div style="color: #28a745; font-weight: bold; margin-top: 0.5rem;">✅ En Sistema</div>' : ''}
+                        ${hasSpecificImage ? '<div style="color: #007bff; font-size: 0.8rem; margin-top: 0.5rem;">🎯 Imagen Específica</div>' : '<div style="color: #6c757d; font-size: 0.8rem; margin-top: 0.5rem;">🔄 Imagen por Defecto</div>'}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function handleImageError(img, brand, model) {
+            img.parentElement.innerHTML = `
+                <div class="error-placeholder">
+                    <div class="icon">❌</div>
+                    <div class="text">Error al cargar<br>${brand} ${model}</div>
+                </div>
+            `;
+            img.parentElement.parentElement.querySelector('.status-indicator').className = 'status-indicator status-error';
+        }
+        
+        function loadSystemVehicles() {
+            const container = document.getElementById('systemVehiclesGrid');
+            container.innerHTML = '';
+            
+            systemVehicles.forEach(vehicle => {
+                const imageUrl = VehicleImagesDB.getVehicleImage(vehicle.brand, vehicle.model);
+                const cardHTML = createVehicleCard(vehicle.brand, vehicle.model, imageUrl, true);
+                container.innerHTML += cardHTML;
+            });
+        }
+        
+        function loadAllImages() {
+            const container = document.getElementById('allVehiclesGrid');
+            container.innerHTML = '';
+            
+            const allImages = VehicleImagesDB.getAllImages();
+            
+            Object.keys(allImages).forEach(key => {
+                const [brand, model] = key.split('_');
+                const brandFormatted = brand.charAt(0).toUpperCase() + brand.slice(1);
+                const modelFormatted = model.charAt(0).toUpperCase() + model.slice(1);
+                const imageUrl = allImages[key];
+                
+                const cardHTML = createVehicleCard(brandFormatted, modelFormatted, imageUrl, false);
+                container.innerHTML += cardHTML;
+            });
+        }
+        
+        function testSpecificVehicles() {
+            console.log('🧪 Probando vehículos específicos del sistema...');
+            
+            systemVehicles.forEach(vehicle => {
+                const imageUrl = VehicleImagesDB.getVehicleImage(vehicle.brand, vehicle.model);
+                const hasSpecific = VehicleImagesDB.hasImage(vehicle.brand, vehicle.model);
+                
+                console.log(`${hasSpecific ? '✅' : '🔄'} ${vehicle.brand} ${vehicle.model}: ${imageUrl}`);
+            });
+        }
+        
+        function showImageUrls() {
+            console.log('🔗 URLs de todas las imágenes:');
+            const allImages = VehicleImagesDB.getAllImages();
+            
+            Object.keys(allImages).forEach(key => {
+                console.log(`${key}: ${allImages[key]}`);
+            });
+        }
+        
+        // Inicializar al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            loadSystemVehicles();
+            loadAllImages();
+            
+            console.log('🚗 Test de imágenes de vehículos iniciado');
+            console.log('📊 Estadísticas:', VehicleImagesDB.getStats());
+        });
+    </script>
+</body>
+</html>

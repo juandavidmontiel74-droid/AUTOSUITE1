@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>AutoSuite</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    Órdenes
+                </a>
+                <a href="quotes.html" class="nav-item">
+                    <span class="nav-icon">💰</span>
+                    Cotizaciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    Ventas
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    Inventario
+                </a>
+                <a href="services.html" class="nav-item">
+                    <span class="nav-icon">🔧</span>
+                    Servicios
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    Clientes
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendario
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    Mensajes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Recordatorios
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar por Cliente, Cédula, Vehículo, Placa">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card orders" onclick="window.location.href='orders.html'">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3>Órdenes</h3>
+                            <div class="stat-number" id="ordersCount">0</div>
+                            <div class="stat-change" id="ordersChange">+0 esta semana</div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" id="ordersProgress"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card quotes" onclick="window.location.href='quotes.html'">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Cotizaciones</h3>
+                            <div class="stat-number" id="quotesCount">0</div>
+                            <div class="stat-change" id="quotesChange">+0 pendientes</div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" id="quotesProgress"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card inventory" onclick="window.location.href='inventory.html'">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <h3>Inventario</h3>
+                            <div class="stat-number" id="inventoryCount">0</div>
+                            <div class="stat-change" id="inventoryChange">productos</div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" id="inventoryProgress"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card revenue">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-info">
+                            <h3>Ingresos</h3>
+                            <div class="stat-number" id="revenueCount">$0</div>
+                            <div class="stat-change" id="revenueChange">este mes</div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" id="revenueProgress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Recent Orders -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Órdenes Recientes</h3>
+                            <a href="orders.html" class="view-all-btn">Ver todas</a>
+                        </div>
+                        <div class="recent-items-container" id="recentOrders">
+                            <!-- Orders will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Quotes -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Cotizaciones Pendientes</h3>
+                            <a href="quotes.html" class="view-all-btn">Ver todas</a>
+                        </div>
+                        <div class="recent-items-container" id="recentQuotes">
+                            <!-- Quotes will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Low Stock Products -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Stock Bajo</h3>
+                            <a href="inventory.html" class="view-all-btn">Ver inventario</a>
+                        </div>
+                        <div class="recent-items-container" id="lowStockProducts">
+                            <!-- Low stock products will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Calendar -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 id="calendarMonth">Febrero 2026</h3>
+                            <div class="calendar-nav">
+                                <button class="nav-btn">‹</button>
+                                <button class="nav-btn">›</button>
+                            </div>
+                        </div>
+                        <div class="calendar-container">
+                            <div class="calendar-grid">
+                                <div class="calendar-header">
+                                    <span>Lun</span>
+                                    <span>Mar</span>
+                                    <span>Mié</span>
+                                    <span>Jue</span>
+                                    <span>Vie</span>
+                                    <span>Sáb</span>
+                                    <span>Dom</span>
+                                </div>
+                                <div class="calendar-days" id="calendarDays">
+                                    <!-- Calendar days will be generated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="calendar-events">
+                                <div class="event-item">
+                                    <div class="event-dot red"></div>
+                                    <span>Cita Juan David</span>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-dot green"></div>
+                                    <span>Cita Oscar</span>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-dot blue"></div>
+                                    <span>Proveedor Moly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Charts -->
+                <div class="dashboard-grid">
+                    <!-- Vehicle Statistics -->
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <h3>Estadísticas de Servicios</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-period="week">Semana</button>
+                                <button class="chart-btn" data-period="month">Mes</button>
+                                <button class="chart-btn" data-period="year">Año</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-placeholder" id="servicesChart">
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height: 60%;" data-label="Mecánica"></div>
+                                    <div class="chart-bar" style="height: 40%;" data-label="Pintura"></div>
+                                    <div class="chart-bar" style="height: 80%;" data-label="Mantenimiento"></div>
+                                </div>
+                                <div class="chart-labels">
+                                    <span>Mecánica</span>
+                                    <span>Pintura</span>
+                                    <span>Mantenimiento</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Chart -->
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <h3>Ingresos Mensuales</h3>
+                            <div class="chart-info">
+                                <span class="chart-total" id="totalRevenue">$0</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <div class="revenue-chart" id="revenueChart">
+                                <div class="revenue-line">
+                                    <div class="revenue-point" style="left: 10%; bottom: 20%;"></div>
+                                    <div class="revenue-point" style="left: 30%; bottom: 40%;"></div>
+                                    <div class="revenue-point" style="left: 50%; bottom: 60%;"></div>
+                                    <div class="revenue-point" style="left: 70%; bottom: 45%;"></div>
+                                    <div class="revenue-point" style="left: 90%; bottom: 80%;"></div>
+                                </div>
+                                <div class="revenue-labels">
+                                    <span>Ene</span>
+                                    <span>Feb</span>
+                                    <span>Mar</span>
+                                    <span>Abr</span>
+                                    <span>May</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/realImages.js"></script>
+    <script src="js/imageHandler.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

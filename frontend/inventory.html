@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Inventario</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/inventory.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>AutoSuite</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    Órdenes
+                </a>
+                <a href="quotes.html" class="nav-item">
+                    <span class="nav-icon">💰</span>
+                    Cotizaciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    Ventas
+                </a>
+                <a href="inventory.html" class="nav-item active">
+                    <span class="nav-icon">📦</span>
+                    Inventario
+                </a>
+                <a href="services.html" class="nav-item">
+                    <span class="nav-icon">🔧</span>
+                    Servicios
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    Clientes
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendario
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    Mensajes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Recordatorios
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar por Cliente, Cédula, Vehículo, Placa" id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Inventory Content -->
+            <div class="inventory-content">
+                <div class="inventory-header">
+                    <h1>Inventario</h1>
+                    <div class="inventory-controls">
+                        <div class="sort-controls">
+                            <button class="sort-btn active">A-Z</button>
+                            <button class="sort-btn">📅</button>
+                            <button class="sort-btn">Marca</button>
+                            <button class="sort-btn">📊</button>
+                        </div>
+                        <button class="add-product-btn" onclick="openProductModal()">+</button>
+                    </div>
+                </div>
+
+                <div class="inventory-grid" id="inventoryGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Producto</h2>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Nombre del Producto</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="brand">Marca</label>
+                        <input type="text" id="brand" name="brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Categoría</label>
+                        <select id="category" name="category" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Lubricantes">Lubricantes</option>
+                            <option value="Frenos">Frenos</option>
+                            <option value="Filtros">Filtros</option>
+                            <option value="Suspensión">Suspensión</option>
+                            <option value="Llantas">Llantas</option>
+                            <option value="Encendido">Encendido</option>
+                            <option value="Refrigerantes">Refrigerantes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="code">Código</label>
+                        <input type="text" id="code" name="code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Precio</label>
+                        <input type="number" id="price" name="price" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock">Stock</label>
+                        <input type="number" id="stock" name="stock" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label>Imagen del Producto</label>
+                    <div class="image-upload-section">
+                        <div class="current-image-preview" id="currentImagePreview">
+                            <div class="no-image-placeholder">
+                                <span>📦</span>
+                                <p>Sin imagen</p>
+                            </div>
+                        </div>
+                        <div class="image-url-input">
+                            <label for="productImageUrl">URL de Imagen (Recomendado)</label>
+                            <div class="url-input-container">
+                                <input type="url" id="productImageUrl" name="imageUrl" placeholder="https://ejemplo.com/imagen-producto.jpg">
+                                <button type="button" class="preview-image-btn" onclick="previewProductImage()">👁️ Vista Previa</button>
+                            </div>
+                            <small style="color: #6c757d; font-size: 0.8rem;">Agrega una URL de imagen para que se guarde permanentemente</small>
+                        </div>
+                        <div class="image-upload-controls">
+                            <button type="button" class="upload-btn secondary" onclick="openImageUploader()">
+                                📁 Subir Archivo
+                            </button>
+                            <button type="button" class="upload-btn secondary" onclick="openImageGallery()">
+                                🖼️ Galería
+                            </button>
+                            <button type="button" class="clear-image-btn" onclick="clearProductImage()">
+                                🗑️ Limpiar
+                            </button>
+                        </div>
+                        <input type="file" id="productImageFile" accept="image/*" style="display: none;">
+                        <input type="hidden" id="imageUrl" name="imageUrl">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/realImages.js"></script>
+    <script src="js/imageHandler.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>

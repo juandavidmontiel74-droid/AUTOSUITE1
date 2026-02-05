@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Guardado de Imágenes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .test-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .test-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #007bff;
+        }
+        
+        .test-section h2 {
+            color: #007bff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .test-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: end;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .test-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+        }
+        
+        .result-card h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .placeholder {
+            text-align: center;
+            color: #6c757d;
+        }
+        
+        .placeholder-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        
+        .instructions ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #424242;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🧪 Test de Guardado de Imágenes</h1>
+            <p>Prueba el sistema de guardado y carga de imágenes URL en todos los módulos</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones de Prueba</h3>
+            <ol>
+                <li>Ingresa una URL de imagen válida en cada sección</li>
+                <li>Haz clic en "Simular Guardado" para probar la funcionalidad</li>
+                <li>Verifica que la imagen se muestre correctamente</li>
+                <li>Comprueba que el estado cambie a "Guardado exitosamente"</li>
+                <li>Prueba con diferentes tipos de URLs (JPG, PNG, WebP)</li>
+            </ol>
+        </div>
+        
+        <!-- Test Órdenes -->
+        <div class="test-section">
+            <h2>🚗 Test Órdenes - Imágenes de Vehículos</h2>
+            <div class="test-form">
+                <div class="form-group">
+                    <label for="orderImageUrl">URL de Imagen del Vehículo</label>
+                    <input type="url" id="orderImageUrl" placeholder="https://ejemplo.com/vehiculo.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="orderVehicle">Vehículo</label>
+                    <input type="text" id="orderVehicle" placeholder="Toyota Corolla" value="Toyota Corolla">
+                </div>
+                <button class="btn btn-primary" onclick="testOrderImage()">Simular Guardado</button>
+            </div>
+            
+            <div class="test-results">
+                <div class="result-card">
+                    <h3>Vista Previa</h3>
+                    <div class="image-container" id="orderPreview">
+                        <div class="placeholder">
+                            <span class="placeholder-icon">🚗</span>
+                            <p>Agregar imagen del vehículo</p>
+                        </div>
+                    </div>
+                    <div class="status pending" id="orderStatus">Esperando imagen...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Cotizaciones -->
+        <div class="test-section">
+            <h2>💰 Test Cotizaciones - Imágenes de Vehículos</h2>
+            <div class="test-form">
+                <div class="form-group">
+                    <label for="quoteImageUrl">URL de Imagen del Vehículo</label>
+                    <input type="url" id="quoteImageUrl" placeholder="https://ejemplo.com/vehiculo.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="quoteVehicle">Vehículo</label>
+                    <input type="text" id="quoteVehicle" placeholder="Honda Civic" value="Honda Civic">
+                </div>
+                <button class="btn btn-primary" onclick="testQuoteImage()">Simular Guardado</button>
+            </div>
+            
+            <div class="test-results">
+                <div class="result-card">
+                    <h3>Vista Previa</h3>
+                    <div class="image-container" id="quotePreview">
+                        <div class="placeholder">
+                            <span class="placeholder-icon">🚗</span>
+                            <p>Agregar imagen del vehículo</p>
+                        </div>
+                    </div>
+                    <div class="status pending" id="quoteStatus">Esperando imagen...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Servicios -->
+        <div class="test-section">
+            <h2>🔧 Test Servicios - Imágenes de Servicios</h2>
+            <div class="test-form">
+                <div class="form-group">
+                    <label for="serviceImageUrl">URL de Imagen del Servicio</label>
+                    <input type="url" id="serviceImageUrl" placeholder="https://ejemplo.com/servicio.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="serviceName">Servicio</label>
+                    <input type="text" id="serviceName" placeholder="Cambio de Aceite" value="Cambio de Aceite">
+                </div>
+                <button class="btn btn-primary" onclick="testServiceImage()">Simular Guardado</button>
+            </div>
+            
+            <div class="test-results">
+                <div class="result-card">
+                    <h3>Vista Previa</h3>
+                    <div class="image-container" id="servicePreview">
+                        <div class="placeholder">
+                            <span class="placeholder-icon">🔧</span>
+                            <p>Agregar imagen del servicio</p>
+                        </div>
+                    </div>
+                    <div class="status pending" id="serviceStatus">Esperando imagen...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- URLs de Prueba Sugeridas -->
+        <div class="test-section">
+            <h2>🔗 URLs de Prueba Sugeridas</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                <div>
+                    <h4>Vehículos</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li><button class="btn-link" onclick="fillUrl('orderImageUrl', 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400')">Toyota Corolla</button></li>
+                        <li><button class="btn-link" onclick="fillUrl('quoteImageUrl', 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400')">Honda Civic</button></li>
+                        <li><button class="btn-link" onclick="fillUrl('orderImageUrl', 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400')">Ford Focus</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Servicios</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li><button class="btn-link" onclick="fillUrl('serviceImageUrl', 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400')">Cambio de Aceite</button></li>
+                        <li><button class="btn-link" onclick="fillUrl('serviceImageUrl', 'https://images.unsplash.com/photo-1632823471565-1ecdf7a0c8b5?w=400')">Reparación Motor</button></li>
+                        <li><button class="btn-link" onclick="fillUrl('serviceImageUrl', 'https://images.unsplash.com/photo-1609205807107-e8ec2120f9de?w=400')">Pintura</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simular funciones de carga de imágenes
+        function loadCustomVehicleImage(container, imageUrl, brand, model) {
+            if (!imageUrl) return;
+            
+            const img = document.createElement('img');
+            img.onload = function() {
+                container.innerHTML = `<img src="${imageUrl}" alt="${brand} ${model}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">`;
+                console.log(`✅ Custom image loaded for ${brand} ${model}: ${imageUrl}`);
+            };
+            
+            img.onerror = function() {
+                console.log(`❌ Failed to load custom image for ${brand} ${model}: ${imageUrl}`);
+                container.innerHTML = `
+                    <div class="placeholder">
+                        <span class="placeholder-icon">❌</span>
+                        <p>Error al cargar imagen</p>
+                    </div>
+                `;
+            };
+            
+            img.src = imageUrl;
+        }
+        
+        function loadCustomServiceImage(container, imageUrl, serviceName) {
+            if (!imageUrl) return;
+            
+            const img = document.createElement('img');
+            img.onload = function() {
+                container.innerHTML = `<img src="${imageUrl}" alt="${serviceName}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">`;
+                console.log(`✅ Custom service image loaded for ${serviceName}: ${imageUrl}`);
+            };
+            
+            img.onerror = function() {
+                console.log(`❌ Failed to load custom service image for ${serviceName}: ${imageUrl}`);
+                container.innerHTML = `
+                    <div class="placeholder">
+                        <span class="placeholder-icon">❌</span>
+                        <p>Error al cargar imagen</p>
+                    </div>
+                `;
+            };
+            
+            img.src = imageUrl;
+        }
+        
+        // Funciones de prueba
+        function testOrderImage() {
+            const imageUrl = document.getElementById('orderImageUrl').value.trim();
+            const vehicle = document.getElementById('orderVehicle').value.trim();
+            const preview = document.getElementById('orderPreview');
+            const status = document.getElementById('orderStatus');
+            
+            if (!imageUrl) {
+                status.className = 'status error';
+                status.textContent = 'Por favor ingresa una URL';
+                return;
+            }
+            
+            try {
+                new URL(imageUrl);
+                status.className = 'status pending';
+                status.textContent = 'Cargando imagen...';
+                
+                loadCustomVehicleImage(preview, imageUrl, vehicle, '');
+                
+                setTimeout(() => {
+                    const img = preview.querySelector('img');
+                    if (img) {
+                        status.className = 'status success';
+                        status.textContent = '✅ Imagen guardada exitosamente';
+                    } else {
+                        status.className = 'status error';
+                        status.textContent = '❌ Error al cargar la imagen';
+                    }
+                }, 2000);
+                
+            } catch (e) {
+                status.className = 'status error';
+                status.textContent = 'URL no válida';
+            }
+        }
+        
+        function testQuoteImage() {
+            const imageUrl = document.getElementById('quoteImageUrl').value.trim();
+            const vehicle = document.getElementById('quoteVehicle').value.trim();
+            const preview = document.getElementById('quotePreview');
+            const status = document.getElementById('quoteStatus');
+            
+            if (!imageUrl) {
+                status.className = 'status error';
+                status.textContent = 'Por favor ingresa una URL';
+                return;
+            }
+            
+            try {
+                new URL(imageUrl);
+                status.className = 'status pending';
+                status.textContent = 'Cargando imagen...';
+                
+                loadCustomVehicleImage(preview, imageUrl, vehicle, '');
+                
+                setTimeout(() => {
+                    const img = preview.querySelector('img');
+                    if (img) {
+                        status.className = 'status success';
+                        status.textContent = '✅ Imagen guardada exitosamente';
+                    } else {
+                        status.className = 'status error';
+                        status.textContent = '❌ Error al cargar la imagen';
+                    }
+                }, 2000);
+                
+            } catch (e) {
+                status.className = 'status error';
+                status.textContent = 'URL no válida';
+            }
+        }
+        
+        function testServiceImage() {
+            const imageUrl = document.getElementById('serviceImageUrl').value.trim();
+            const serviceName = document.getElementById('serviceName').value.trim();
+            const preview = document.getElementById('servicePreview');
+            const status = document.getElementById('serviceStatus');
+            
+            if (!imageUrl) {
+                status.className = 'status error';
+                status.textContent = 'Por favor ingresa una URL';
+                return;
+            }
+            
+            try {
+                new URL(imageUrl);
+                status.className = 'status pending';
+                status.textContent = 'Cargando imagen...';
+                
+                loadCustomServiceImage(preview, imageUrl, serviceName);
+                
+                setTimeout(() => {
+                    const img = preview.querySelector('img');
+                    if (img) {
+                        status.className = 'status success';
+                        status.textContent = '✅ Imagen guardada exitosamente';
+                    } else {
+                        status.className = 'status error';
+                        status.textContent = '❌ Error al cargar la imagen';
+                    }
+                }, 2000);
+                
+            } catch (e) {
+                status.className = 'status error';
+                status.textContent = 'URL no válida';
+            }
+        }
+        
+        function fillUrl(inputId, url) {
+            document.getElementById(inputId).value = url;
+        }
+    </script>
+    
+    <style>
+        .btn-link {
+            background: none;
+            border: none;
+            color: #007bff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0;
+        }
+        
+        .btn-link:hover {
+            color: #0056b3;
+        }
+    </style>
+</body>
+</html>

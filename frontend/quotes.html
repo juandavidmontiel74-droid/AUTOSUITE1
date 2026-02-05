@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSuite - Cotizaciones</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/quotes.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>AutoSuite</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    Órdenes
+                </a>
+                <a href="quotes.html" class="nav-item active">
+                    <span class="nav-icon">💰</span>
+                    Cotizaciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    Ventas
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    Inventario
+                </a>
+                <a href="services.html" class="nav-item">
+                    <span class="nav-icon">🔧</span>
+                    Servicios
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    Clientes
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendario
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    Mensajes
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Recordatorios
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Configuración
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar por Cliente, Cédula, Vehículo, Placa" id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">🔔</button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Quotes Content -->
+            <div class="quotes-content">
+                <div class="quotes-header">
+                    <h1>Cotizaciones</h1>
+                    <div class="quotes-controls">
+                        <div class="filter-controls">
+                            <div class="date-filter">
+                                <label for="dateFilter">📅 Filtrar por fecha:</label>
+                                <div class="date-filter-options">
+                                    <select id="dateFilterType" onchange="handleDateFilterChange(this.value)">
+                                        <option value="">Todas las fechas</option>
+                                        <option value="today">Hoy</option>
+                                        <option value="yesterday">Ayer</option>
+                                        <option value="this-week">Esta semana</option>
+                                        <option value="last-week">Semana pasada</option>
+                                        <option value="this-month">Este mes</option>
+                                        <option value="last-month">Mes pasado</option>
+                                        <option value="this-year">Este año</option>
+                                        <option value="expiring-soon">Por vencer (7 días)</option>
+                                        <option value="expired">Vencidas</option>
+                                        <option value="custom">Fecha específica</option>
+                                    </select>
+                                    <input type="date" id="customDateFilter" style="display: none;" onchange="filterByCustomDate(this.value)">
+                                </div>
+                                <button class="clear-filter-btn" onclick="clearDateFilter()" title="Limpiar filtro">✖️</button>
+                            </div>
+                            <div class="status-filter">
+                                <label for="statusFilter">📊 Estado:</label>
+                                <select id="statusFilter" onchange="filterByStatus(this.value)">
+                                    <option value="">Todos</option>
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Aprobado">Aprobado</option>
+                                    <option value="Rechazado">Rechazado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="sort-controls">
+                            <button class="sort-btn active" data-sort="client-az">👤 A-Z Cliente</button>
+                            <button class="sort-btn" data-sort="vehicle-az">🚗 A-Z Vehículo</button>
+                            <button class="sort-btn" data-sort="date-new">📅 Más Reciente</button>
+                            <button class="sort-btn" data-sort="date-old">📅 Más Antigua</button>
+                            <button class="sort-btn" data-sort="amount-high">💰 Mayor Valor</button>
+                            <button class="sort-btn" data-sort="amount-low">💰 Menor Valor</button>
+                            <button class="sort-btn" data-sort="expiry">⏰ Por Vencer</button>
+                        </div>
+                        <button class="add-quote-btn" onclick="openQuoteModal()">+</button>
+                    </div>
+                </div>
+
+                <div class="quotes-grid" id="quotesGrid">
+                    <!-- Quotes will be loaded by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nueva Cotización</h2>
+                <button class="close-btn" onclick="closeQuoteModal()">&times;</button>
+            </div>
+            <form id="quoteForm" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="vehicleBrand">Marca del Vehículo</label>
+                        <input type="text" id="vehicleBrand" name="vehicleBrand" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleModel">Modelo</label>
+                        <input type="text" id="vehicleModel" name="vehicleModel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Año</label>
+                        <input type="number" id="year" name="year" min="1990" max="2030" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="licensePlate">Placa</label>
+                        <input type="text" id="licensePlate" name="licensePlate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Nombre del Cliente</label>
+                        <input type="text" id="clientName" name="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Teléfono</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Email</label>
+                        <input type="email" id="clientEmail" name="clientEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Tipo de Servicio</label>
+                        <select id="serviceType" name="serviceType" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Mecánica">Mecánica</option>
+                            <option value="Pintura">Pintura</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="description">Descripción del Servicio</label>
+                    <textarea id="description" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label>Imagen del Vehículo</label>
+                    <div class="image-upload-section">
+                        <div class="current-image-preview" id="currentVehicleImagePreview">
+                            <div class="no-image-placeholder">
+                                <span>🚗</span>
+                                <p>Sin imagen del vehículo</p>
+                            </div>
+                        </div>
+                        <div class="image-url-input">
+                            <label for="vehicleImageUrl">URL de Imagen del Vehículo (Recomendado)</label>
+                            <div class="url-input-container">
+                                <input type="url" id="vehicleImageUrl" name="vehicleImageUrl" placeholder="https://ejemplo.com/imagen-vehiculo.jpg">
+                                <button type="button" class="preview-image-btn" onclick="previewVehicleImage()">👁️ Vista Previa</button>
+                            </div>
+                            <small style="color: #6c757d; font-size: 0.8rem;">Agrega una URL de imagen para que se guarde permanentemente</small>
+                        </div>
+                        <div class="image-upload-controls">
+                            <button type="button" class="upload-btn secondary" onclick="openVehicleImageUploader()">
+                                📁 Subir Archivo
+                            </button>
+                            <button type="button" class="upload-btn secondary" onclick="openVehicleImageGallery()">
+                                🖼️ Galería
+                            </button>
+                            <button type="button" class="clear-image-btn" onclick="clearVehicleImage()">
+                                🗑️ Limpiar
+                            </button>
+                        </div>
+                        <input type="file" id="vehicleImageFile" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="estimatedCost">Costo Estimado</label>
+                    <input type="number" id="estimatedCost" name="estimatedCost" min="0" step="1000" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="expirationDate">Fecha de Vencimiento</label>
+                    <input type="date" id="expirationDate" name="expirationDate">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeQuoteModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Cotización</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/realImages.js"></script>
+    <script src="js/imageHandler.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/vehicleImages.js"></script>
+    <script src="js/quotes.js"></script>
+</body>
+</html>
